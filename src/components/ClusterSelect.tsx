@@ -55,14 +55,14 @@ export function ClusterSelect({ teamId, onPicked, onReset }: Props) {
     <div className="cluster-page">
       <Background />
 
-      <div className="float-tag ft-top-l"><span className="dot" /> 30 Nodes</div>
-      <div className="float-tag ft-top-r"><span className="dot warn" /> Lock On</div>
-      <div className="float-tag ft-mid-l"><span className="dot pink" /> First Come</div>
-      <div className="float-tag ft-mid-r"><span className="dot" /> Broadcast</div>
-      <div className="float-tag ft-bot-l"><span className="dot" /> Layer 02</div>
-      <div className="float-tag ft-bot-r"><span className="dot warn" /> Sync OK</div>
-
       <div className="cluster-inner">
+        <div className="float-tag ft-top-l"><span className="dot" /> 30 Nodes</div>
+        <div className="float-tag ft-top-r"><span className="dot warn" /> Lock On</div>
+        <div className="float-tag ft-mid-l"><span className="dot pink" /> First Come</div>
+        <div className="float-tag ft-mid-r"><span className="dot" /> Broadcast</div>
+        <div className="float-tag ft-bot-l"><span className="dot" /> Layer 02</div>
+        <div className="float-tag ft-bot-r"><span className="dot warn" /> Sync OK</div>
+
         <div className="hero">
           <div className="hero-eyebrow">Coding Club &middot; RVCE</div>
           <h1 className="hero-title">The Predictive<br />Engine</h1>
