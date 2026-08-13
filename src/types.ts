@@ -19,7 +19,7 @@ export interface Question {
 
 export interface Round {
   id: number;
-  label: string; // e.g. "R1"
+  label: string;
   title: string;
   subtitle: string;
   clue?: Clue;
@@ -28,7 +28,8 @@ export interface Round {
   grantsPowerupsAfter?: boolean;
 }
 
-export type Weight = 0.5 | 1.5;
+/** Confidence weight, continuous from 0.5 to 1.5 in 0.1 steps. */
+export type Weight = number;
 
 export type PowerupKind = 'insurance' | 'amplify' | 'foresight';
 
@@ -36,17 +37,17 @@ export interface Powerups {
   insurance: boolean;
   amplify: boolean;
   foresight: boolean;
-  armed: PowerupKind | null; // powerup active for the next answer
+  armed: PowerupKind | null;
 }
 
 export interface Answer {
   questionId: string;
   round: number;
   qNum: number;
-  choice: number | null; // null = timed out / skipped
+  choice: number | null;
   weight: Weight;
   correct: boolean;
-  weightGained: number; // signed
+  weightGained: number;
   usedPowerup: PowerupKind | null;
   submittedAt: number;
 }
@@ -54,17 +55,22 @@ export interface Answer {
 export interface Team {
   id: string;
   name: string;
-  color: string; // accent color assigned to team
+  color: string;
+  leader: string;
+  members: string[];
   totalWeight: number;
   answers: Answer[];
   powerups: Powerups;
-  // Per-team progress cursor (in the mock, teams advance independently)
-  cursor: {
-    roundIdx: number;
-    qIdx: number;
-  };
 }
 
 export interface RankedTeam extends Team {
   position: number;
+}
+
+export type GamePhase = 'lobby' | 'live' | 'finished';
+
+export interface GameState {
+  phase: GamePhase;
+  currentRoundIdx: number;
+  currentQIdx: number;
 }

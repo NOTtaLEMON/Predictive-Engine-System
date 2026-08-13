@@ -8,35 +8,28 @@ interface Props {
 
 const META: Record<PowerupKind, { icon: string; name: string; desc: string }> = {
   insurance: {
-    icon: '🛡',
-    name: 'Insurance',
-    desc: 'Next wrong answer costs 0 weight',
+    icon: '[ ! ]',
+    name: 'insurance',
+    desc: 'next wrong = 0 loss',
   },
   amplify: {
-    icon: '⚡',
-    name: 'Amplify',
-    desc: 'Next correct answer doubles gain',
+    icon: '[ 2x ]',
+    name: 'amplify',
+    desc: 'next correct = 2x gain',
   },
   foresight: {
-    icon: '👁',
-    name: 'Foresight',
-    desc: 'See the room-wide vote split',
+    icon: '[ ? ]',
+    name: 'foresight',
+    desc: 'see vote split',
   },
 };
 
 export function PowerupTray({ powerups, position, onArm }: Props) {
   const isTop3 = position <= 3;
-  const anyAvailable = powerups.insurance || powerups.amplify || powerups.foresight;
+  const anyOwned = powerups.insurance || powerups.amplify || powerups.foresight;
 
-  if (!isTop3 || !anyAvailable) {
-    return (
-      <div className="powerups-locked">
-        {isTop3
-          ? 'All powerups used — good luck without them'
-          : 'Powerups unlock for the top 3 after Round 3'}
-      </div>
-    );
-  }
+  // Hide the tray entirely until R3 grants powerups (and only for top 3).
+  if (!isTop3 || !anyOwned) return null;
 
   return (
     <div className="powerups" role="group" aria-label="Powerups">
@@ -55,7 +48,7 @@ export function PowerupTray({ powerups, position, onArm }: Props) {
           >
             <span className="p-icon">{META[kind].icon}</span>
             <span className="p-name">{META[kind].name}</span>
-            <span className="p-desc">{armed ? 'Armed for next Q' : META[kind].desc}</span>
+            <span className="p-desc">{armed ? 'armed' : META[kind].desc}</span>
           </button>
         );
       })}

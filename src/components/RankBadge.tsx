@@ -4,19 +4,13 @@ export function RankBadge({ position }: { position: number }) {
   return <span className={`rank-badge ${cls}`}>#{position}</span>;
 }
 
-export function PositionBanner({ position }: { position: number }) {
-  if (position > 3) return null;
+interface BannerProps {
+  position: number;
+  hasPowerups: boolean;
+}
+
+export function PositionBanner({ position, hasPowerups }: BannerProps) {
+  if (position > 3 || !hasPowerups) return null;
   const cls = position === 1 ? 'gold' : position === 2 ? 'silver' : 'bronze';
-  const label =
-    position === 1
-      ? 'Leading the leaderboard — powerups unlocked'
-      : position === 2
-      ? 'Silver seat — powerups unlocked'
-      : 'Bronze seat — powerups unlocked';
-  return (
-    <div className={`position-banner ${cls}`}>
-      <span style={{ fontSize: 18 }}>★</span>
-      <span>{label}</span>
-    </div>
-  );
+  return <div className={`position-banner ${cls}`}>// powerups unlocked · one-time use</div>;
 }

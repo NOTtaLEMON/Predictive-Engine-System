@@ -1,22 +1,12 @@
 import type { Round } from '../types';
 
-interface Props {
-  round: Round;
-  onAcknowledge: () => void;
-}
-
-export function MicMoment({ round, onAcknowledge }: Props) {
+export function MicMoment({ round }: { round: Round }) {
   return (
     <div className="mic-moment">
-      <div className="mic-icon" aria-hidden>
-        🎤
-      </div>
+      <div className="mic-icon" aria-hidden>🎤</div>
       <h1>{round.title}</h1>
       <p className="sub">{round.subtitle}</p>
-      <div className="note">Put your phones down · listen to the room</div>
-      <button type="button" className="btn" onClick={onAcknowledge}>
-        We&apos;re back — continue
-      </button>
+      <div className="note">// put your phones down · wait for host</div>
     </div>
   );
 }

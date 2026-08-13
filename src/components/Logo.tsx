@@ -8,23 +8,14 @@ export function Logo({ size = 34 }: { size?: number }) {
       className="brand-logo"
       aria-label="Coding Club logo"
     >
-      <rect width="64" height="64" rx="14" fill="#f6efdc" />
-      <path
-        d="M14 44 L28 22 L38 36 L50 20"
-        stroke="#c98a2b"
-        strokeWidth="5"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="50" cy="20" r="4" fill="#c98a2b" />
+      <rect width="64" height="64" rx="10" fill="#12181f" stroke="#4ea3ff" strokeWidth="2" />
       <text
         x="32"
-        y="58"
+        y="42"
         textAnchor="middle"
-        fontFamily="Kalam, cursive"
-        fontSize="10"
-        fill="#2b2620"
+        fontFamily="JetBrains Mono, monospace"
+        fontSize="22"
+        fill="#4ea3ff"
         fontWeight="700"
       >
         {'</>'}
