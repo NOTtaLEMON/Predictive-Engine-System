@@ -57,13 +57,12 @@ export function Dashboard({ teamId, onOpenHost, onClearSession }: Props) {
     return (
       <div className="app">
         <div className="card">
-          <div className="card-subtitle">// session error</div>
+          <div className="card-subtitle">Session Error</div>
           <p className="prompt">
-            // your team was not found on the server.{'\n'}// the host may have reset the
-            game.
+            Your team was not found. The host may have reset the game.
           </p>
           <button className="btn" onClick={onClearSession}>
-            register again
+            Register Again
           </button>
         </div>
       </div>
@@ -95,8 +94,8 @@ export function Dashboard({ teamId, onOpenHost, onClearSession }: Props) {
       <div className="app-header">
         <Logo />
         <div>
-          <div className="brand-name">predictive engine</div>
-          <div className="brand-sub">// coding-club</div>
+          <div className="brand-name">Predictive Engine</div>
+          <div className="brand-sub">Coding Club</div>
         </div>
         <div className="header-team">
           <span className="team-swatch" style={{ background: team.color }} />
@@ -146,7 +145,7 @@ export function Dashboard({ teamId, onOpenHost, onClearSession }: Props) {
         onClick={onOpenHost}
         aria-label="Open mock host controls"
       >
-        [mock] host controls
+        Host Controls
       </button>
     </div>
   );

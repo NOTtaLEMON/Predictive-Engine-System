@@ -6,22 +6,10 @@ interface Props {
   onArm: (kind: PowerupKind) => void;
 }
 
-const META: Record<PowerupKind, { icon: string; name: string; desc: string }> = {
-  insurance: {
-    icon: '[ ! ]',
-    name: 'insurance',
-    desc: 'next wrong = 0 loss',
-  },
-  amplify: {
-    icon: '[ 2x ]',
-    name: 'amplify',
-    desc: 'next correct = 2x gain',
-  },
-  foresight: {
-    icon: '[ ? ]',
-    name: 'foresight',
-    desc: 'see vote split',
-  },
+const META: Record<PowerupKind, { tag: string; name: string; desc: string }> = {
+  insurance: { tag: 'INS', name: 'Insurance', desc: 'Next wrong = 0 loss' },
+  amplify:   { tag: 'AMP', name: 'Amplify',   desc: 'Next correct = 2× gain' },
+  foresight: { tag: 'FRS', name: 'Foresight', desc: 'See vote split' },
 };
 
 export function PowerupTray({ powerups, position, onArm }: Props) {
@@ -46,9 +34,9 @@ export function PowerupTray({ powerups, position, onArm }: Props) {
             onClick={() => onArm(kind)}
             aria-pressed={armed}
           >
-            <span className="p-icon">{META[kind].icon}</span>
+            <span className="p-icon">{META[kind].tag}</span>
             <span className="p-name">{META[kind].name}</span>
-            <span className="p-desc">{armed ? 'armed' : META[kind].desc}</span>
+            <span className="p-desc">{armed ? 'ARMED' : META[kind].desc}</span>
           </button>
         );
       })}

@@ -9,11 +9,11 @@ export function FinishedScreen({ team }: Props) {
   const total = team.answers.length;
   return (
     <div className="finished">
-      <p className="prompt">// training complete</p>
+      <div className="f-label">Training Complete</div>
       <div className="final-weight">{team.totalWeight.toFixed(1)}</div>
-      <div className="small-muted">final weight · rank #{team.position}</div>
+      <div className="small-muted">Final Weight</div>
       <div className="small-muted" style={{ marginTop: 12 }}>
-        {correct} correct / {total} answered
+        {correct} correct out of {total} answered
       </div>
     </div>
   );

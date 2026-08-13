@@ -14,12 +14,12 @@ export function Locked({ team, question, answer }: Props) {
   return (
     <div className={`card locked-card ${isTimeout ? 'timeout' : ''}`}>
       <span className={`lock-badge ${isTimeout ? 'bad' : ''}`}>
-        {isTimeout ? '! TIMED OUT' : '✓ LOCKED'}
+        {isTimeout ? 'TIMED OUT' : 'LOCKED IN'}
       </span>
       <p className="prompt">
         {isTimeout
-          ? '// no answer submitted · −2 weight applied · waiting for host…'
-          : '// waiting for host to move to next question…'}
+          ? 'No answer submitted — 2 weight deducted. Waiting for the host…'
+          : 'Your answer is locked. Waiting for the host to advance…'}
       </p>
       {!isTimeout && (
         <div className="locked-summary">
@@ -37,7 +37,9 @@ export function Locked({ team, question, answer }: Props) {
           )}
         </div>
       )}
-      <div className="team-line-mini">team // {team.name}</div>
+      <div className="team-line-mini">
+        Team · {team.name}
+      </div>
     </div>
   );
 }

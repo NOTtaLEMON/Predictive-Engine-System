@@ -1,50 +1,81 @@
-import { useEffect, useState } from 'react';
-import { Register } from './components/Register';
-import { Dashboard } from './components/Dashboard';
-import { HostPanel } from './components/HostPanel';
+import { useEffect, useState } from "react";
+import { Register } from "./components/Register";
+import { ClusterSelect } from "./components/ClusterSelect";
+import { Dashboard } from "./components/Dashboard";
+import { HostPanel } from "./components/HostPanel";
 
-const STORAGE_KEY = 'pe.teamId';
+type Step = "register" | "cluster" | "game";
+const KEY_ID   = "pe.teamId";
+const KEY_STEP = "pe.step";
 
 function readHostParam(): boolean {
-  return new URLSearchParams(window.location.search).has('host');
+  return new URLSearchParams(window.location.search).has("host");
 }
-
 function setHostParam(on: boolean) {
   const url = new URL(window.location.href);
-  if (on) url.searchParams.set('host', '1');
-  else url.searchParams.delete('host');
-  window.history.pushState({}, '', url.toString());
+  if (on) url.searchParams.set("host", "1");
+  else url.searchParams.delete("host");
+  window.history.pushState({}, "", url.toString());
 }
 
 export default function App() {
   const [host, setHost] = useState<boolean>(readHostParam);
-  const [teamId, setTeamId] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? window.localStorage.getItem(STORAGE_KEY) : null
-  );
+  const [teamId, setTeamId] = useState<string | null>(() => localStorage.getItem(KEY_ID));
+  const [step, setStep]     = useState<Step>(() => {
+    const tid = localStorage.getItem(KEY_ID);
+    const s   = localStorage.getItem(KEY_STEP) as Step | null;
+    if (!tid) return "register";
+    return s ?? "cluster";
+  });
 
   useEffect(() => {
     const onPop = () => setHost(readHostParam());
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   useEffect(() => {
-    if (teamId) window.localStorage.setItem(STORAGE_KEY, teamId);
-    else window.localStorage.removeItem(STORAGE_KEY);
+    if (teamId) { localStorage.setItem(KEY_ID, teamId);   }
+    else        { localStorage.removeItem(KEY_ID);          }
   }, [teamId]);
 
-  function goHost(on: boolean) {
-    setHostParam(on);
-    setHost(on);
+  useEffect(() => {
+    localStorage.setItem(KEY_STEP, step);
+  }, [step]);
+
+  function goHost(on: boolean) { setHostParam(on); setHost(on); }
+
+  function resetSession() {
+    setTeamId(null);
+    setStep("register");
   }
 
   if (host) return <HostPanel onExit={() => goHost(false)} />;
-  if (!teamId) return <Register onRegistered={setTeamId} />;
+
+  if (step === "register" || !teamId)
+    return (
+      <Register
+        onRegistered={(id) => {
+          setTeamId(id);
+          setStep("cluster");
+        }}
+      />
+    );
+
+  if (step === "cluster")
+    return (
+      <ClusterSelect
+        teamId={teamId}
+        onPicked={() => setStep("game")}
+        onReset={resetSession}
+      />
+    );
+
   return (
     <Dashboard
       teamId={teamId}
       onOpenHost={() => goHost(true)}
-      onClearSession={() => setTeamId(null)}
+      onClearSession={resetSession}
     />
   );
 }

@@ -8,17 +8,23 @@ export function Logo({ size = 34 }: { size?: number }) {
       className="brand-logo"
       aria-label="Coding Club logo"
     >
-      <rect width="64" height="64" rx="10" fill="#12181f" stroke="#4ea3ff" strokeWidth="2" />
+      <defs>
+        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#6366f1" />
+          <stop offset="100%" stopColor="#8b5cf6" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="12" fill="#101624" />
+      <rect width="64" height="64" rx="12" fill="none" stroke="url(#logoGrad)" strokeWidth="1.5" />
       <text
-        x="32"
-        y="42"
+        x="32" y="42"
         textAnchor="middle"
-        fontFamily="JetBrains Mono, monospace"
-        fontSize="22"
-        fill="#4ea3ff"
+        fontFamily="Space Grotesk, system-ui, sans-serif"
+        fontSize="20"
+        fill="url(#logoGrad)"
         fontWeight="700"
       >
-        {'</>'}
+        {'PE'}
       </text>
     </svg>
   );

@@ -7,9 +7,11 @@ interface Props {
 export function Waiting({ team }: Props) {
   return (
     <div className="waiting">
+      <div className="waiting-graphic" aria-hidden />
+      <div className="waiting-title">Waiting for Host</div>
+      <div className="waiting-sub">The host will start the round shortly.</div>
       <div className="prompt-line">
-        <span className="prompt-caret">$</span>
-        waiting for host to start round
+        Standby
         <span className="dot-anim">.</span>
         <span className="dot-anim">.</span>
         <span className="dot-anim">.</span>
@@ -19,7 +21,7 @@ export function Waiting({ team }: Props) {
         <span className="team-name">{team.name}</span>
       </div>
       <div className="members-note">
-        {team.members.length + 1} on team · initial weight {team.totalWeight.toFixed(1)}
+        {team.members.length + 1} on team · Starting weight {team.totalWeight.toFixed(1)}
       </div>
     </div>
   );

@@ -39,7 +39,7 @@ export function QuestionView({ question, team, onSubmit }: Props) {
         paused={submitting}
       />
       <div className="card">
-        <p className="prompt">// {question.prompt}</p>
+        <p className="prompt">{question.prompt}</p>
         <div className="options">
           {question.options.map((text, i) => (
             <button
@@ -57,7 +57,7 @@ export function QuestionView({ question, team, onSubmit }: Props) {
       </div>
 
       <div className="card">
-        <div className="card-subtitle">// confidence.weight</div>
+        <div className="card-subtitle">Confidence Weight</div>
         <WeightSlider value={weight} onChange={setWeight} disabled={submitting} />
         {armed && (
           <div className="armed-hint">
@@ -71,7 +71,7 @@ export function QuestionView({ question, team, onSubmit }: Props) {
           onClick={() => handleSubmit(choice)}
           style={{ marginTop: 12 }}
         >
-          {submitting ? 'locking…' : 'submit answer'}
+          {submitting ? 'Locking in…' : 'Submit Answer'}
         </button>
       </div>
     </>

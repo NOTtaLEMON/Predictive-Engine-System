@@ -41,13 +41,13 @@ export function HostPanel({ onExit }: Props) {
       <div className="app-header">
         <Logo />
         <div>
-          <div className="brand-name">host // mock controls</div>
-          <div className="brand-sub">// wired to in-memory backend</div>
+          <div className="brand-name">Host Controls</div>
+          <div className="brand-sub">Mock — In-Memory Backend</div>
         </div>
       </div>
 
       <div className="card">
-        <div className="card-subtitle">// state</div>
+        <div className="card-subtitle">Game State</div>
         <div className="stat-row">
           <div>
             <span className="k">phase</span>
@@ -77,7 +77,7 @@ export function HostPanel({ onExit }: Props) {
       </div>
 
       <div className="card">
-        <div className="card-subtitle">// actions</div>
+        <div className="card-subtitle">Actions</div>
         {gs.phase === 'lobby' && (
           <button
             className="btn"
@@ -109,7 +109,7 @@ export function HostPanel({ onExit }: Props) {
       </div>
 
       <div className="card">
-        <div className="card-subtitle">// teams · ranked</div>
+        <div className="card-subtitle">Teams (Ranked)</div>
         {teams.length === 0 ? (
           <div className="small-muted">no teams registered yet</div>
         ) : (

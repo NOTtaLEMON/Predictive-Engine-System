@@ -41,12 +41,14 @@ const state: {
   currentRoundIdx: number;
   currentQIdx: number;
   teams: Team[];
+  takenClusters: Record<number, string>; // clusterId → teamId
   listeners: Set<() => void>;
 } = {
   phase: 'lobby',
   currentRoundIdx: 0,
   currentQIdx: 0,
   teams: [],
+  takenClusters: {},
   listeners: new Set(),
 };
 
@@ -115,6 +117,7 @@ export async function registerTeam(input: {
     color: TEAM_COLORS[state.teams.length % TEAM_COLORS.length],
     leader: leaderNorm,
     members: input.members.map((m) => m.trim()).filter(Boolean),
+    clusterId: null,
     totalWeight: 0,
     answers: [],
     powerups: freshPowerups(),
@@ -208,6 +211,33 @@ export async function armPowerup(
 
 // ---------- Host actions (mock host controls) ----------
 
+/** Claim a cluster for a team. Returns error if already taken by another team. */
+export async function claimCluster(
+  teamId: string,
+  clusterId: number
+): Promise<{ success: boolean; error?: string }> {
+  const existing = state.takenClusters[clusterId];
+  if (existing && existing !== teamId) {
+    return delay({ success: false, error: 'Cluster already taken by another team.' });
+  }
+  const team = state.teams.find((t) => t.id === teamId);
+  if (!team) return delay({ success: false, error: 'Team not found.' });
+  // Release previous cluster
+  for (const key of Object.keys(state.takenClusters)) {
+    if (state.takenClusters[Number(key)] === teamId) {
+      delete state.takenClusters[Number(key)];
+    }
+  }
+  state.takenClusters[clusterId] = teamId;
+  team.clusterId = clusterId;
+  notify();
+  return delay({ success: true });
+}
+
+export async function getClusterState(): Promise<Record<number, string>> {
+  return delay({ ...state.takenClusters });
+}
+
 export async function hostStartGame(): Promise<GameState> {
   state.phase = 'live';
   state.currentRoundIdx = 0;
@@ -253,5 +283,6 @@ export async function hostReset(): Promise<void> {
   state.currentRoundIdx = 0;
   state.currentQIdx = 0;
   state.teams = [];
+  state.takenClusters = {};
   notify();
 }

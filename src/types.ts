@@ -58,6 +58,7 @@ export interface Team {
   color: string;
   leader: string;
   members: string[];
+  clusterId: number | null;
   totalWeight: number;
   answers: Answer[];
   powerups: Powerups;
