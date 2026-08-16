@@ -10,6 +10,8 @@ import {
 } from '../api/mockBackend';
 import { rounds } from '../data/gameData';
 import { Logo } from './Logo';
+import { Background } from './Background';
+import { TelemetryStrip } from './TelemetryStrip';
 
 interface Props {
   onExit: () => void;
@@ -37,98 +39,102 @@ export function HostPanel({ onExit }: Props) {
     round && !round.isMicMoment && gs.currentQIdx + 1 >= round.questions.length;
 
   return (
-    <div className="app host">
-      <div className="app-header">
-        <Logo />
-        <div>
-          <div className="brand-name">Host Controls</div>
-          <div className="brand-sub">Mock — In-Memory Backend</div>
-        </div>
-      </div>
-
-      <div className="card">
-        <div className="card-subtitle">Game State</div>
-        <div className="stat-row">
+    <div className="register-page hud-theme">
+      <Background />
+      <TelemetryStrip />
+      <div className="register-inner" style={{ maxWidth: 560 }}>
+        <div className="app-header">
+          <Logo />
           <div>
-            <span className="k">phase</span>
-            <span className="v">{gs.phase}</span>
-          </div>
-          <div>
-            <span className="k">round</span>
-            <span className="v">
-              {round ? `${round.label} · ${round.title}` : '—'}
-            </span>
-          </div>
-          <div>
-            <span className="k">question</span>
-            <span className="v">
-              {question
-                ? `Q${question.qNum} / ${round.questions.length}`
-                : round?.isMicMoment
-                ? 'mic moment'
-                : '—'}
-            </span>
-          </div>
-          <div>
-            <span className="k">teams</span>
-            <span className="v">{teams.length}</span>
+            <div className="brand-name">Host Controls</div>
+            <div className="brand-sub">Mock — In-Memory Backend</div>
           </div>
         </div>
-      </div>
 
-      <div className="card">
-        <div className="card-subtitle">Actions</div>
-        {gs.phase === 'lobby' && (
+        <div className="card">
+          <div className="card-subtitle">Game State</div>
+          <div className="stat-row">
+            <div>
+              <span className="k">phase</span>
+              <span className="v">{gs.phase}</span>
+            </div>
+            <div>
+              <span className="k">round</span>
+              <span className="v">
+                {round ? `${round.label} · ${round.title}` : '—'}
+              </span>
+            </div>
+            <div>
+              <span className="k">question</span>
+              <span className="v">
+                {question
+                  ? `Q${question.qNum} / ${round.questions.length}`
+                  : round?.isMicMoment
+                  ? 'mic moment'
+                  : '—'}
+              </span>
+            </div>
+            <div>
+              <span className="k">teams</span>
+              <span className="v">{teams.length}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card-subtitle">Actions</div>
+          {gs.phase === 'lobby' && (
+            <button
+              className="btn"
+              onClick={() => hostStartGame()}
+              disabled={teams.length === 0}
+            >
+              start round 1 →
+            </button>
+          )}
+          {gs.phase === 'live' && (
+            <button className="btn" onClick={() => hostAdvance()}>
+              {round?.isMicMoment
+                ? 'end mic moment · next round →'
+                : isLastQOfRound
+                ? 'finish round · next →'
+                : 'next question →'}
+            </button>
+          )}
+          {gs.phase === 'finished' && (
+            <div className="small-muted">game ended — reset to start over</div>
+          )}
           <button
-            className="btn"
-            onClick={() => hostStartGame()}
-            disabled={teams.length === 0}
+            className="btn ghost small"
+            onClick={() => hostReset()}
+            style={{ marginTop: 10 }}
           >
-            start round 1 →
+            reset all data
           </button>
-        )}
-        {gs.phase === 'live' && (
-          <button className="btn" onClick={() => hostAdvance()}>
-            {round?.isMicMoment
-              ? 'end mic moment · next round →'
-              : isLastQOfRound
-              ? 'finish round · next →'
-              : 'next question →'}
-          </button>
-        )}
-        {gs.phase === 'finished' && (
-          <div className="small-muted">game ended — reset to start over</div>
-        )}
-        <button
-          className="btn ghost small"
-          onClick={() => hostReset()}
-          style={{ marginTop: 10 }}
-        >
-          reset all data
+        </div>
+
+        <div className="card">
+          <div className="card-subtitle">Teams (Ranked)</div>
+          {teams.length === 0 ? (
+            <div className="small-muted">no teams registered yet</div>
+          ) : (
+            <ul className="host-team-list">
+              {teams.map((t) => (
+                <li key={t.id}>
+                  <span className="rank">#{t.position}</span>
+                  <span className="team-swatch" style={{ background: t.color }} />
+                  <span className="name">{t.name}</span>
+                  <span className="w">{t.totalWeight.toFixed(1)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <button className="btn ghost" onClick={onExit}>
+          ← back to team view
         </button>
       </div>
-
-      <div className="card">
-        <div className="card-subtitle">Teams (Ranked)</div>
-        {teams.length === 0 ? (
-          <div className="small-muted">no teams registered yet</div>
-        ) : (
-          <ul className="host-team-list">
-            {teams.map((t) => (
-              <li key={t.id}>
-                <span className="rank">#{t.position}</span>
-                <span className="team-swatch" style={{ background: t.color }} />
-                <span className="name">{t.name}</span>
-                <span className="w">{t.totalWeight.toFixed(1)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      <button className="btn ghost" onClick={onExit}>
-        ← back to team view
-      </button>
     </div>
   );
 }

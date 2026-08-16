@@ -3,6 +3,7 @@ import { Register } from "./components/Register";
 import { ClusterSelect } from "./components/ClusterSelect";
 import { Dashboard } from "./components/Dashboard";
 import { HostPanel } from "./components/HostPanel";
+import { SparkleCursor } from "./components/SparkleCursor";
 
 type Step = "register" | "cluster" | "game";
 const KEY_ID   = "pe.teamId";
@@ -50,10 +51,11 @@ export default function App() {
     setStep("register");
   }
 
-  if (host) return <HostPanel onExit={() => goHost(false)} />;
-
-  if (step === "register" || !teamId)
-    return (
+  let content = null;
+  if (host) {
+    content = <HostPanel onExit={() => goHost(false)} />;
+  } else if (step === "register" || !teamId) {
+    content = (
       <Register
         onRegistered={(id) => {
           setTeamId(id);
@@ -61,21 +63,28 @@ export default function App() {
         }}
       />
     );
-
-  if (step === "cluster")
-    return (
+  } else if (step === "cluster") {
+    content = (
       <ClusterSelect
         teamId={teamId}
         onPicked={() => setStep("game")}
         onReset={resetSession}
       />
     );
+  } else {
+    content = (
+      <Dashboard
+        teamId={teamId}
+        onOpenHost={() => goHost(true)}
+        onClearSession={resetSession}
+      />
+    );
+  }
 
   return (
-    <Dashboard
-      teamId={teamId}
-      onOpenHost={() => goHost(true)}
-      onClearSession={resetSession}
-    />
+    <>
+      <SparkleCursor />
+      {content}
+    </>
   );
 }

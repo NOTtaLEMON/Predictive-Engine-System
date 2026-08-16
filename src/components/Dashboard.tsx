@@ -9,6 +9,8 @@ import {
   subscribe,
 } from '../api/mockBackend';
 import { Logo } from './Logo';
+import { Background } from './Background';
+import { TelemetryStrip } from './TelemetryStrip';
 import { PositionBanner } from './RankBadge';
 import { RoundHeader } from './RoundHeader';
 import { PowerupTray } from './PowerupTray';
@@ -90,63 +92,71 @@ export function Dashboard({ teamId, onOpenHost, onClearSession }: Props) {
   }
 
   return (
-    <div className="app">
-      <div className="app-header">
-        <Logo />
-        <div>
-          <div className="brand-name">Predictive Engine</div>
-          <div className="brand-sub">Coding Club</div>
-        </div>
-        <div className="header-team">
-          <span className="team-swatch" style={{ background: team.color }} />
-          <div style={{ minWidth: 0 }}>
-            <div className="team-name">{team.name}</div>
-            <div className="small-muted">w {team.totalWeight.toFixed(1)}</div>
+    <div className="register-page hud-theme">
+      <Background />
+      <TelemetryStrip />
+      <div className="register-inner" style={{ maxWidth: 'var(--phone-w)' }}>
+        <div className="app-header">
+          <Logo />
+          <div>
+            <div className="brand-name">Predictive Engine</div>
+            <div className="brand-sub">Coding Club</div>
+          </div>
+          <div className="header-team">
+            <span className="team-swatch" style={{ background: team.color }} />
+            <div style={{ minWidth: 0 }}>
+              <div className="team-name">{team.name}</div>
+              <div className="small-muted">w {team.totalWeight.toFixed(1)}</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <PositionBanner position={team.position} hasPowerups={hasPowerups} />
+        <PositionBanner position={team.position} hasPowerups={hasPowerups} />
 
-      {gs.phase === 'lobby' && <Waiting team={team} />}
+        {gs.phase === 'lobby' && <Waiting team={team} />}
 
-      {gs.phase === 'live' && round?.isMicMoment && <MicMoment round={round} />}
+        {gs.phase === 'live' && round?.isMicMoment && <MicMoment round={round} />}
 
-      {gs.phase === 'live' && question && (
-        <>
-          <RoundHeader round={round} qNum={question.qNum} totalQ={round.questions.length} />
-          <PowerupTray
-            powerups={team.powerups}
-            position={team.position}
-            onArm={handleArm}
-          />
-          {answerForCurrent ? (
-            <Locked team={team} question={question} answer={answerForCurrent} />
-          ) : (
-            <QuestionView
-              key={question.id}
-              question={question}
-              team={team}
-              onSubmit={handleSubmit}
+        {gs.phase === 'live' && question && (
+          <>
+            <RoundHeader round={round} qNum={question.qNum} totalQ={round.questions.length} />
+            <PowerupTray
+              powerups={team.powerups}
+              position={team.position}
+              onArm={handleArm}
             />
-          )}
-        </>
-      )}
+            {answerForCurrent ? (
+              <Locked team={team} question={question} answer={answerForCurrent} />
+            ) : (
+              <QuestionView
+                key={question.id}
+                question={question}
+                team={team}
+                onSubmit={handleSubmit}
+              />
+            )}
+          </>
+        )}
 
-      {gs.phase === 'finished' && <FinishedScreen team={team} />}
+        {gs.phase === 'finished' && <FinishedScreen team={team} />}
 
-      {modalOpen && (
-        <SubmitModal kind={modalOpen} onClose={() => setModalOpen(null)} />
-      )}
+        {modalOpen && (
+          <SubmitModal kind={modalOpen} onClose={() => setModalOpen(null)} />
+        )}
 
-      <button
-        type="button"
-        className="host-fab"
-        onClick={onOpenHost}
-        aria-label="Open mock host controls"
-      >
-        Host Controls
-      </button>
+        <button
+          type="button"
+          className="host-fab"
+          onClick={onOpenHost}
+          aria-label="Open mock host controls"
+        >
+          Host Controls
+        </button>
+
+        <div className="hud-footer-hint" style={{ marginTop: 20 }}>
+          TERMINAL PROTOCOL 03 · AWAITING HOST SIGNAL
+        </div>
+      </div>
     </div>
   );
 }
